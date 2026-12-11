@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Boys Quiz — мужской квиз: рок, футбол, пиво</title>
+  <meta name="description" content="30 вопросов о роке, футболе и пиве. Проверь мужскую эрудицию, получи вердикт и секретный бонус.">
+  <meta name="theme-color" content="#0A0B0D">
+  <meta property="og:title" content="Boys Quiz: проверь свою мужскую эрудицию">
+  <meta property="og:description" content="30 вопросов. Докажи, что ты легенда кулуаров. В конце — секретный бонус.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/result.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__glow ambient__glow--green"></span>
+    <span class="ambient__glow ambient__glow--amber"></span>
+    <span class="ambient__glow ambient__glow--red"></span>
+    <span class="ambient__grid"></span>
+  </div>
+
+  <!-- Иконки -->
+  <svg class="svg-sprite" aria-hidden="true" width="0" height="0">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9 17 19.5 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 5m0-5-5 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.4"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M19 12H5M9 8l-4 4 4 4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C9 7 7.5 5.5 8 4c.7-2 4-1 4 3ZM12 7c3 0 4.5-1.5 4-3-.7-2-4-1-4 3Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__row container">
+      <button class="brand" id="brandBtn" type="button" aria-label="Boys Quiz — вернуться на главную">
+        <span class="brand__mark">B</span>
+        <span class="brand__text">BOYS QUIZ<span class="brand__sub">quiz club</span></span>
+      </button>
+      <div class="topbar__actions">
+        <span class="sound-note" id="soundNote">звук вкл</span>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Выключить звук" aria-pressed="true">
+          <svg class="ico" id="soundIcon" aria-hidden="true"><use href="#i-sound"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="topbar__progress" id="progressWrap" hidden>
+      <div class="container progress">
+        <div class="progress__meta">
+          <span class="progress__round"><span class="progress__dot"></span><span id="roundLabel">РАУНД 1 · РОК</span></span>
+          <span class="progress__count"><strong id="qCounter">01</strong><span>/</span><span id="qTotal">30</span></span>
+        </div>
+        <div class="eq" id="eq" role="progressbar" aria-label="Прогресс квиза" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ЭКРАН 1 · ВСТУПЛЕНИЕ -->
+    <section class="screen screen--intro is-active" id="screen-intro" aria-labelledby="introTitle">
+      <div class="container intro">
+        <div class="intro__copy">
+          <p class="kicker"><span class="kicker__dot"></span> мужской квиз · 18+</p>
+          <h1 class="hero-title" id="introTitle" aria-label="Проверь свою мужскую эрудицию: рок, футбол, пиво">
+            <span aria-hidden="true">ПРОВЕРЬ СВОЮ</span>
+            <span aria-hidden="true">МУЖСКУЮ</span>
+            <span class="hero-title__accent" aria-hidden="true">ЭРУДИЦИЮ</span>
+            <span class="hero-title__topics" aria-hidden="true">
+              <span class="topic topic--rock">РОК</span>
+              <span class="topic topic--football">ФУТБОЛ</span>
+              <span class="topic topic--beer">ПИВО</span>
+            </span>
+          </h1>
+          <p class="intro__lead"><span data-total>30</span> вопросов. Докажи, что ты легенда кулуаров. В конце — секретный бонус.</p>
+          <div class="intro__cta">
+            <button class="btn btn--primary btn--xl" id="startBtn" type="button">
+              <span>Погнали!</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+          <div class="intro__meta">
+            <span>3 раунда × 10</span>
+            <span><span data-total>30</span> вопросов</span>
+            <span>≈ 10 минут</span>
+          </div>
+          <p class="intro__hint">Свайпай, тапай, не гугли. Гуглить — не по-мужски.</p>
+        </div>
+        <div class="intro__art">
+          <div class="art-frame">
+            <img class="art-frame__img" src="assets/hero-3d.svg" alt="3D-композиция: пивная кружка, виниловая пластинка и футбольный мяч" width="640" height="640">
+            <span class="art-tag art-tag--tl">3 раунда</span>
+            <span class="art-tag art-tag--br"><span data-total>30</span> вопросов</span>
+            <span class="art-stamp">18+</span>
+          </div>
+          <p class="art-caption">РОК · ФУТБОЛ · ПИВО — <span>без гугла</span></p>
+        </div>
+      </div>
+      <footer class="site-footer site-footer--intro">
+        <div class="container site-footer__inner">
+          <span>© <span id="year">2026</span> BOYS QUIZ CLUB</span>
+          <span>18+ · Чрезмерное употребление алкоголя вредит вашему здоровью</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ЭКРАН 2 · ВОПРОС -->
+    <section class="screen screen--quiz" id="screen-quiz" aria-labelledby="questionText" hidden>
+      <div class="container quiz">
+        <div class="quiz__top">
+          <div class="round-badge" id="roundBadge">
+            <img id="roundIcon" src="assets/icon-rock.svg" alt="" width="26" height="26">
+            <span id="roundBadgeText">РОК-Н-РОЛЛ</span>
+          </div>
+          <div class="score-mini" id="scoreMini" title="Правильные ответы" aria-label="Правильных ответов: 0">
+            <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+            <span id="scoreValue">0</span>
+          </div>
+        </div>
+        <div class="quiz__stage" id="quizStage">
+          <p class="quiz__eyebrow" id="roundEyebrow">РАУНД 1 · ТЯЖЁЛЫЕ РИФФЫ</p>
+          <h2 class="question" id="questionText"></h2>
+          <div class="answers" id="answers" role="group" aria-labelledby="questionText"></div>
+          <p class="quiz__hint" id="quizHint"></p>
+          <div class="feedback" id="feedback" hidden aria-live="polite">
+            <div class="feedback__head">
+              <span class="feedback__status" id="feedbackStatus"></span>
+              <span class="feedback__label">ФАКТ</span>
+            </div>
+            <p class="feedback__correct" id="feedbackCorrect" hidden></p>
+            <p class="feedback__text" id="feedbackText"></p>
+            <button class="btn btn--primary btn--wide" id="nextBtn" type="button">
+              <span id="nextLabel">Дальше</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="swipe-hint"><svg class="ico" aria-hidden="true"><use href="#i-swipe"/></svg> или свайп влево</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3 · РАЗДЕЛИТЕЛЬ РАУНДОВ -->
+    <section class="screen screen--divider" id="screen-divider" aria-labelledby="dividerTitle" hidden>
+      <div class="container divider">
+        <span class="divider__ghost" id="dividerGhost" aria-hidden="true">01</span>
+        <p class="kicker" id="dividerKicker">РАУНД 1 ПРОЙДЕН</p>
+        <div class="divider__art">
+          <span class="divider__halo" aria-hidden="true"></span>
+          <img id="dividerArt" src="assets/icon-football.svg" alt="" width="240" height="240">
+        </div>
+        <h2 class="divider__title" id="dividerTitle">РОК ПРОЙДЕН.</h2>
+        <p class="divider__text" id="dividerText">Пристегивайся, начинаем <strong>Футбол!</strong></p>
+        <div class="divider__stats">
+          <div class="divider__score"><strong id="dividerScore">4</strong><span>из <span id="dividerMax">5</span></span></div>
+          <div class="divider__sep" aria-hidden="true"></div>
+          <div class="divider__next"><span>ДАЛЬШЕ</span><strong id="dividerNext">РАУНД 2 · ФУТБОЛ</strong></div>
+        </div>
+        <button class="btn btn--primary btn--wide btn--lg" id="dividerBtn" type="button">
+          <span id="dividerBtnLabel">В раунд 2</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <p class="swipe-hint"><svg class="ico" aria-hidden="true"><use href="#i-swipe"/></svg> или свайп влево</p>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 4 · РЕЗУЛЬТАТ -->
+    <section class="screen screen--result" id="screen-result" aria-labelledby="resultTitle" hidden>
+      <div class="container result">
+        <div class="result__hero">
+          <div class="result__art">
+            <img src="assets/hero-3d.svg" alt="3D-композиция: пивная кружка, винил и футбольный мяч" width="640" height="640">
+            <span class="result__stamp" id="resultStamp">УРОВЕНЬ: БОГ</span>
+          </div>
+          <div class="result__head">
+            <p class="kicker">твой вердикт</p>
+            <h2 class="result__title" id="resultTitle">БОГ КУЛУАРОВ</h2>
+            <p class="result__subtitle" id="resultSubtitle"></p>
+            <div class="result__scoreline">
+              <span class="score-pill"><strong id="resultScore">24</strong><span>/<span data-total>30</span></span></span>
+              <span class="result__accuracy" id="resultAccuracy">80% точности</span>
+              <span class="result__time" id="resultTime"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result__grid">
+          <div class="panel score-panel">
+            <p class="panel__kicker">разбор по раундам</p>
+            <div class="score-panel__body">
+              <div class="ring" id="ring">
+                <svg viewBox="0 0 140 140" role="img" aria-label="Набрано баллов">
+                  <circle class="ring__bg" cx="70" cy="70" r="58"/>
+                  <circle class="ring__value" id="ringValue" cx="70" cy="70" r="58"/>
+                </svg>
+                <div class="ring__center"><strong id="ringScore">0</strong><span>из <span data-total>30</span></span></div>
+              </div>
+              <div class="breakdown" id="breakdown"></div>
+            </div>
+          </div>
+
+          <div class="bonus-card" id="bonusCard">
+            <div class="bonus-card__top">
+              <p class="bonus-card__kicker">секретный бонус разблокирован</p>
+              <span class="bonus-card__badge" aria-hidden="true"><svg class="ico"><use href="#i-gift"/></svg></span>
+            </div>
+            <h3 class="bonus-card__title" id="bonusTitle">Тебе — королевская порция</h3>
+            <p class="bonus-card__text" id="bonusText"></p>
+            <div class="promo">
+              <div class="promo__info"><span>промокод</span><strong id="promoCode">BOG20</strong></div>
+              <button class="promo__copy" id="copyCodeBtn" type="button" aria-label="Скопировать промокод">
+                <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>копировать</span>
+              </button>
+            </div>
+            <p class="bonus-card__note">Покажи экран бармену · действует 7 дней</p>
+          </div>
+        </div>
+
+        <div class="share">
+          <p class="share__title">Похвастайся результатом</p>
+          <div class="share__buttons">
+            <button class="btn btn--share" id="shareTg" type="button"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg> Telegram</button>
+            <button class="btn btn--share" id="shareVk" type="button"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg> ВКонтакте</button>
+            <button class="btn btn--share" id="shareCopy" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> Скопировать</button>
+          </div>
+        </div>
+
+        <div class="result__actions">
+          <button class="btn btn--ghost btn--lg" id="replayBtn" type="button">
+            <svg class="ico" aria-hidden="true"><use href="#i-restart"/></svg> Реванш
+          </button>
+        </div>
+
+        <footer class="site-footer site-footer--result">
+          <span>18+ · Чрезмерное употребление алкоголя вредит вашему здоровью</span>
+          <span>Промокод демонстрационный</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#A8FF3E" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#A8FF3E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="32%" cy="24%" r="82%">
+      <stop offset="0" stop-color="#F4F5F7"/>
+      <stop offset=".55" stop-color="#D8DBDF"/>
+      <stop offset="1" stop-color="#8C929B"/>
+    </radialGradient>
+    <radialGradient id="patch" cx="30%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#2B3037"/>
+      <stop offset="1" stop-color="#0B0C0E"/>
+    </radialGradient>
+    <filter id="drop" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+  </defs>
+  <circle cx="120" cy="120" r="112" fill="url(#glow)"/>
+  <g filter="url(#drop)" transform="rotate(-12 120 120)">
+    <circle cx="120" cy="120" r="79" fill="url(#ball)" stroke="#666C75" stroke-width="2.5"/>
+    <path d="M120 83 149 104 138 139H102L91 104Z" fill="url(#patch)" stroke="#555B64" stroke-width="2"/>
+    <path d="M120 83V49M149 104 179 87M138 139 156 169M102 139 84 169M91 104 61 87" stroke="#5D646D" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M61 87 42 58M179 87 198 58M84 169 68 195M156 169 172 195" stroke="#555B64" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M42 58 67 34 100 38 120 49 140 38 173 34 198 58 179 87 149 104 138 139 156 169 120 191 84 169 102 139 91 104 61 87Z" fill="none" stroke="#5D646D" stroke-width="2" opacity=".65"/>
+    <path d="M55 58C75 42 97 35 120 35" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="87" cy="64" rx="22" ry="12" fill="#FFFFFF" opacity=".35" transform="rotate(-35 87 64)"/>
+    <g stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round">
+      <path d="M114 92v-9M143 110l8-5M132 132l5 9M108 132l-5 9M97 110l-8-5"/>
+    </g>
+  </g>
+  <path d="M64 196h34M54 186h26" stroke="#A8FF3E" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <g fill="#A8FF3E">
+    <path d="M197 56l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" opacity=".9"/>
+    <path d="M44 154l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".65"/>
+  </g>
+</svg>

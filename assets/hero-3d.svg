@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <radialGradient id="glowGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#A8FF3E" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#A8FF3E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFB21E" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#FFB21E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FF4A3D" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FF4A3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vinyl" x1="280" y1="90" x2="570" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#30353D"/>
+      <stop offset=".35" stop-color="#14171B"/>
+      <stop offset=".72" stop-color="#0B0C0E"/>
+      <stop offset="1" stop-color="#22262C"/>
+    </linearGradient>
+    <linearGradient id="label" x1="390" y1="190" x2="470" y2="285" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C6FF6A"/>
+      <stop offset=".55" stop-color="#8CE82E"/>
+      <stop offset="1" stop-color="#4DA80E"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="100" y1="70" x2="190" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF8B3D"/>
+      <stop offset=".45" stop-color="#FF4A3D"/>
+      <stop offset="1" stop-color="#C2170C"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="190" y1="240" x2="390" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE7AE" stop-opacity=".32"/>
+      <stop offset=".5" stop-color="#FFB21E" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#FFE7AE" stop-opacity=".26"/>
+    </linearGradient>
+    <linearGradient id="beer" x1="220" y1="320" x2="360" y2="530" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD466"/>
+      <stop offset=".45" stop-color="#FFAE1C"/>
+      <stop offset="1" stop-color="#D97A00"/>
+    </linearGradient>
+    <linearGradient id="foam" x1="230" y1="230" x2="350" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF4"/>
+      <stop offset=".6" stop-color="#F6EFD9"/>
+      <stop offset="1" stop-color="#DDD2B4"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="390" y1="320" x2="460" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD466" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#D67C00" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFE6A8" stop-opacity=".65"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="38%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#D99755"/>
+      <stop offset=".5" stop-color="#A65D2A"/>
+      <stop offset="1" stop-color="#5E2F10"/>
+    </radialGradient>
+    <filter id="blurLg" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="blurSm" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="drop" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity=".55"/>
+    </filter>
+    <filter id="glowRed" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ambient light -->
+  <circle cx="458" cy="225" r="235" fill="url(#glowGreen)"/>
+  <ellipse cx="270" cy="420" rx="250" ry="205" fill="url(#glowAmber)" opacity=".8"/>
+  <circle cx="120" cy="180" r="160" fill="url(#glowRed)" opacity=".65"/>
+  <circle cx="405" cy="270" r="252" stroke="#A8FF3E" stroke-opacity=".1" stroke-width="2"/>
+  <circle cx="405" cy="270" r="278" stroke="#A8FF3E" stroke-opacity=".05" stroke-width="1"/>
+
+  <!-- lightning -->
+  <g filter="url(#glowRed)" opacity=".92">
+    <path d="M109 58H190L155 150L214 141L92 306L128 191L68 202L109 58Z" fill="url(#bolt)" stroke="#2B0A06" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M121 78H166L143 138" stroke="#FFD0A6" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- vinyl -->
+  <g filter="url(#drop)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 426 236" to="360 426 236" dur="28s" repeatCount="indefinite"/>
+      <circle cx="426" cy="236" r="151" fill="url(#vinyl)" stroke="#343A43" stroke-width="3"/>
+      <g stroke="#FFFFFF" stroke-opacity=".065" stroke-width="2" fill="none">
+        <circle cx="426" cy="236" r="138"/>
+        <circle cx="426" cy="236" r="126"/>
+        <circle cx="426" cy="236" r="114"/>
+        <circle cx="426" cy="236" r="102"/>
+        <circle cx="426" cy="236" r="90"/>
+        <circle cx="426" cy="236" r="78"/>
+        <circle cx="426" cy="236" r="66"/>
+      </g>
+      <path d="M305 146A151 151 0 0 1 481 91" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+      <path d="M554 292A151 151 0 0 1 493 355" stroke="#A8FF3E" stroke-opacity=".32" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="426" cy="236" r="49" fill="url(#label)" stroke="#0B0C0E" stroke-width="3"/>
+      <circle cx="426" cy="236" r="41" stroke="#0B0C0E" stroke-opacity=".25" stroke-width="1.5" fill="none"/>
+      <text x="426" y="244" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900" fill="#0B0C0E">33</text>
+      <text x="426" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" letter-spacing="2" fill="#0B0C0E" opacity=".65">RPM</text>
+      <circle cx="426" cy="236" r="9" fill="#08090B" stroke="#A8FF3E" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- beer shadow -->
+  <ellipse cx="292" cy="551" rx="162" ry="26" fill="#000000" opacity=".62" filter="url(#blurLg)"/>
+
+  <!-- beer mug -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 0" dur="6s" repeatCount="indefinite"/>
+    <g filter="url(#drop)">
+      <!-- handle -->
+      <path d="M378 318C466 306 486 423 392 442" stroke="#2A1604" stroke-opacity=".6" stroke-width="42" stroke-linecap="round" fill="none"/>
+      <path d="M378 318C466 306 486 423 392 442" stroke="url(#handle)" stroke-width="34" stroke-linecap="round" fill="none"/>
+      <path d="M380 330C446 322 460 405 396 429" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <!-- body -->
+      <rect x="184" y="239" width="212" height="302" rx="35" fill="url(#glass)" stroke="#FFE3A3" stroke-opacity=".4" stroke-width="3"/>
+      <!-- beer -->
+      <path d="M198 330H382V504C382 521 369 534 352 534H228C211 534 198 521 198 504V330Z" fill="url(#beer)"/>
+      <ellipse cx="290" cy="330" rx="92" ry="16" fill="#FFD66B"/>
+      <ellipse cx="290" cy="330" rx="92" ry="16" stroke="#FFEAB8" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M206 350V500" stroke="#FFF3C4" stroke-opacity=".38" stroke-width="7" stroke-linecap="round"/>
+      <rect x="371" y="310" width="7" height="176" rx="3.5" fill="#FFFFFF" opacity=".16"/>
+      <!-- bubbles -->
+      <circle cx="240" cy="430" r="6" fill="#FFE9B0" opacity=".65">
+        <animate attributeName="cy" values="480;378;480" dur="5.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.7;0" dur="5.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="273" cy="466" r="4" fill="#FFE9B0" opacity=".55">
+        <animate attributeName="cy" values="500;402;500" dur="4.2s" begin="-.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.6;0" dur="4.2s" begin="-.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="322" cy="400" r="5" fill="#FFE9B0" opacity=".6">
+        <animate attributeName="cy" values="460;365;460" dur="6s" begin="-2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.65;0" dur="6s" begin="-2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="348" cy="452" r="3.5" fill="#FFE9B0" opacity=".5">
+        <animate attributeName="cy" values="495;410;495" dur="4.8s" begin="-3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.55;0" dur="4.8s" begin="-3s" repeatCount="indefinite"/>
+      </circle>
+      <!-- foam -->
+      <ellipse cx="290" cy="261" rx="101" ry="30" fill="url(#foam)"/>
+      <circle cx="209" cy="252" r="30" fill="url(#foam)"/>
+      <circle cx="244" cy="236" r="35" fill="url(#foam)"/>
+      <circle cx="284" cy="243" r="39" fill="url(#foam)"/>
+      <circle cx="324" cy="233" r="34" fill="url(#foam)"/>
+      <circle cx="359" cy="248" r="30" fill="url(#foam)"/>
+      <circle cx="384" cy="264" r="23" fill="url(#foam)"/>
+      <circle cx="226" cy="238" r="7" fill="#FFFFFF" opacity=".85"/>
+      <circle cx="270" cy="227" r="9" fill="#FFFFFF" opacity=".8"/>
+      <circle cx="315" cy="238" r="6" fill="#FFFFFF" opacity=".7"/>
+      <circle cx="348" cy="232" r="5" fill="#FFFFFF" opacity=".65"/>
+      <path d="M223 270C219 292 221 308 230 322C238 314 238 296 234 268Z" fill="url(#foam)"/>
+      <path d="M342 276C338 296 341 312 349 324C357 314 356 294 352 274Z" fill="url(#foam)"/>
+      <path d="M287 272C284 286 286 297 291 306C298 298 298 285 295 270Z" fill="url(#foam)"/>
+      <ellipse cx="290" cy="239" rx="103" ry="21" stroke="#FFE4A8" stroke-opacity=".28" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- football -->
+  <g transform="translate(166 508) rotate(-12)" filter="url(#drop)">
+    <circle r="82" fill="url(#ball)" stroke="#3C1F0B" stroke-width="3"/>
+    <ellipse cx="-22" cy="-30" rx="30" ry="18" fill="#FFFFFF" opacity=".16" transform="rotate(-30)"/>
+    <path d="M0-32 23-15 15 14-15 14-23-15Z" fill="#1A1C20" stroke="#0C0D0F" stroke-width="2"/>
+    <path d="M0-32V-62M23-15 58-28M15 14 38 40M-15 14-38 40M-23-15-58-28" stroke="#2A1609" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-58-28-70-56-42-70-14-62M58-28 72-54 46-70 18-62M-38 40-20 66 12 68 38 40" stroke="#2A1609" stroke-width="4" stroke-linejoin="round" fill="none"/>
+    <g stroke="#F3D4AD" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
+      <path d="M-8-40V-55M30-8 44-18M-31-8-45-18M-20 20-29 36M21 20 30 36"/>
+    </g>
+    <circle r="82" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="2"/>
+  </g>
+
+  <!-- sparks -->
+  <g fill="#A8FF3E" filter="url(#blurSm)">
+    <path d="M116 355l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" opacity=".9">
+      <animate attributeName="opacity" values=".2;1;.2" dur="3.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M559 135l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" opacity=".7">
+      <animate attributeName="opacity" values=".15;.9;.15" dur="4s" begin="-1s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g fill="#FFB21E" filter="url(#blurSm)">
+    <path d="M562 438l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" opacity=".8">
+      <animate attributeName="opacity" values=".2;1;.2" dur="3.6s" begin="-.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M88 476l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".65"/>
+  </g>
+
+  <!-- sound waves -->
+  <g stroke="#A8FF3E" stroke-linecap="round" opacity=".22">
+    <path d="M536 340c18 14 18 42 0 56" stroke-width="4"/>
+    <path d="M553 325c29 24 29 62 0 86" stroke-width="3"/>
+  </g>
+</svg>
